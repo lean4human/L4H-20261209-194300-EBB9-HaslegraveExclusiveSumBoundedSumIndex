@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-194300-EBB9-HaslegraveExclusiveSumBoundedSumIndex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine whether there is a fixed natural number $K$ such that for every $N\\in\\mathbb N$ there is a finite simple graph $G$ with $\\operatorname{sum}(G)\\le K$ and $\\epsilon(G)>N$. Equivalently, can the exclusive sum number grow without bound while the sum index stays bounded?",
+          "title": "Haslegrave’s Question 5.4 on the exclusive sum number and bounded sum index",
+          "value": "The question asks whether the number of added isolated vertices required for exclusive sum labellings can be controlled solely by the sum index, independently of graph order."
+        },
+        "zh": {
+          "statement": "判断是否存在固定的自然数 $K$，使得对每个 $N\\in\\mathbb N$，都存在有限简单图 $G$ 满足 $\\operatorname{sum}(G)\\le K$ 且 $\\epsilon(G)>N$。换言之，排他和数能否在和指标保持有界时无限增大？",
+          "title": "Haslegrave 问题 5.4：和指标有界时的排他和数",
+          "value": "本题考察排他和标号所需添入的孤立顶点数是否仅由和指标控制，与图的顶点数无关。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John Haslegrave"
+        ],
+        "locator": "§5, Question 5.4, printed p. 9 (PDF p. 9): “Do there exist graphs with arbitrarily large exclusive sum number and bounded sum index?”",
+        "path": "README.md",
+        "prior_credit": "Haslegrave posed Question 5.4. The paper notes the known inequality sum(G) ≤ ε(G) and establishes an explicit family with an unbounded additive gap in Theorem 4.2 and its remark. The bounded-sum-index question is left open in §5.",
+        "revision": "93200563ba74336afbe79805ffa06f527902b885",
+        "sha256": "a3d258f31e9e3c983ebe0211053da890183620ba6b1e35fc24f9536788559d2c"
+      },
+      "state": "preparing",
+      "target_digest": "c0b1a8c7381c0bb8f818bb8262cbeb41a13acb67a42547c3289cc35f6c606f3b"
+    }
+  }
 }
