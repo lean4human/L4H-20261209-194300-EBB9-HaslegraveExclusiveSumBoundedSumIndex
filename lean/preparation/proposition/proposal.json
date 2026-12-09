@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Determine whether there is a fixed natural number $K$ such that for every $N\\in\\mathbb N$ there is a finite simple graph $G$ with $\\operatorname{sum}(G)\\le K$ and $\\epsilon(G)>N$. Equivalently, can the exclusive sum number grow without bound while the sum index stays bounded?",
+      "id": "uniform-bound-and-graph-domain",
+      "lean_fragment": "/-- Haslegrave, Question 5.4. A single bound K works for every threshold N. -/\ndef wishpool_target_prop : Prop :=\n  ∃ K : ℕ, ∀ N : ℕ, ∃ n : ℕ, ∃ G : SimpleGraph (Fin n),\n    (∃ f : Fin n → ℤ, Function.Injective f ∧ (HaslegraveQ54.edgeSums G f).card ≤ K) ∧\n    ∀ (r : ℕ) (g : Fin n ⊕ Fin r → ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite simple graph $G$, the sum index $\\operatorname{sum}(G)$ is the minimum, over all injective integer labellings $f\\colon V(G)\\to\\mathbb Z$, of the number of distinct values $f(u)+f(v)$ on edges $uv\\in E(G)$.",
+      "id": "sum-index-definition",
+      "lean_fragment": "/-- The distinct sums of endpoint labels on edges. -/\nnoncomputable def HaslegraveQ54.edgeSums {V : Type*} [Fintype V]\n    (G : SimpleGraph V) (f : V → ℤ) : Finset ℤ := by\n  classical\n  exact (univ.filter (fun p : V × V => G.Adj p.1 p.2)).image\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\operatorname{sum}(G)\\le K$ is expressed by the existence of a labelling with at most $K$ distinct edge sums",
+      "id": "sum-index-bound-witness",
+      "lean_fragment": "∃ K : ℕ, ∀ N : ℕ, ∃ n : ℕ, ∃ G : SimpleGraph (Fin n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $r\\in\\mathbb N$, adjoin $r$ isolated vertices to form $H=G\\sqcup\\overline{K_r}$. An exclusive sum labelling of $H$ is an injection $g\\colon V(H)\\to\\mathbb Z_{>0}$",
+      "id": "positive-injection-on-augmented-graph",
+      "lean_fragment": "/-- An exclusive sum labelling after adjoining r isolated vertices. -/\ndef HaslegraveQ54.ExclusiveLabelling {V : Type*} (G : SimpleGraph V)\n    (r : ℕ) (f : V ⊕ Fin r → ℤ) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for distinct $x,y\\in V(H)$, $xy\\in E(H)$ if and only if $g(x)+g(y)=g(z)$ for some $z\\in V(H)$.",
+      "id": "adjacency-equivalence",
+      "lean_fragment": "  Function.Injective f ∧ (∀ x, 0 < f x) ∧\n  (∀ x y, x ≠ y → ((G.sum (⊥ : SimpleGraph (Fin r))).Adj x y ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every such vertex $z$ witnessing an edge sum must be one of the added isolated vertices. The exclusive sum number $\\epsilon(G)$ is the least $r$ for which such a labelling exists. Any unused added isolate can be deleted, so a minimum uses every added isolate.",
+      "id": "working-vertices-and-removal",
+      "lean_fragment": "    ∃ z, f x + f y = f z)) ∧\n  (∀ z, (∃ x y, (G.sum (⊥ : SimpleGraph (Fin r))).Adj x y ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\epsilon(G)>N$ is expressed by requiring $r>N$ for every exclusive sum labelling with $r$ added isolates.",
+      "id": "exclusive-number-strict-threshold",
+      "lean_fragment": "    (∃ f : Fin n → ℤ, Function.Injective f ∧ (HaslegraveQ54.edgeSums G f).card ≤ K) ∧\n    ∀ (r : ℕ) (g : Fin n ⊕ Fin r → ℤ),",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-93200563ba74336afbe79805ffa06f527902b885",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes the affirmative question as a single bound K and a graph at each threshold N. It expresses the two minima by a bounded edge-sum witness and a strict lower bound for every exclusive labelling.",
+      "credit": "John Haslegrave posed Question 5.4 in arXiv:2104.06959v3. Section 1 credits Harrington and Wong for the sum index and Nagamochi, Miller and Slamin for the exclusive sum number. The later TrureTuring result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 refutes the full question.",
+      "motivation": "The sum index counts distinct sums on the edges under an optimal vertex labelling. Exact adjacency by positive sums may require more added isolated vertices. Question 5.4 asks whether their required number can grow without bound while the sum index stays bounded.",
+      "statement": "Determine whether there is a fixed natural number $K$ such that for every $N\\in\\mathbb N$ there is a finite simple graph $G$ with $\\operatorname{sum}(G)\\le K$ and $\\epsilon(G)>N$. Equivalently, can the exclusive sum number grow without bound while the sum index stays bounded?",
+      "title": "Haslegrave’s Question 5.4 on the exclusive sum number and bounded sum index"
+    },
+    "zh": {
+      "contribution": "Lean 目标先量化统一上界 K，再为每个阈值 N 量化有限简单图。两个最小量的比较分别由边和个数有界的单射标号，以及对所有排他和标号的严格下界给出。",
+      "credit": "John Haslegrave 在 arXiv:2104.06959v3 提出问题 5.4。论文第 1 节将和指标归于 Harrington 与 Wong，将排他和数归于 Nagamochi、Miller 与 Slamin。后续 TrureTuring 固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 result 否证完整命题。",
+      "motivation": "和指标取单射标号下不同边和个数的最小值。用正整数的和精确刻画邻接关系时，可能需要添入更多孤立顶点。问题 5.4 询问和指标保持有界时，所需的孤立顶点数能否任意大。",
+      "statement": "判断是否存在固定的自然数 $K$，使得对每个 $N\\in\\mathbb N$，都存在有限简单图 $G$ 满足 $\\operatorname{sum}(G)\\le K$ 且 $\\epsilon(G)>N$。换言之，排他和数能否在和指标保持有界时无限增大？",
+      "title": "Haslegrave 问题 5.4：和指标有界时的排他和数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-194300-EBB9-HaslegraveExclusiveSumBoundedSumIndex",
+  "review_scope": {
+    "boundary_cases": "The empty graph, edgeless graphs and graphs with original isolates are included. Edgeless graphs admit r = 0 and have both minima zero. The two inequalities preserve the weak bound at K and the strict threshold at N.",
+    "correspondence": {
+      "conclusion": "At every natural threshold N a graph must have sum index at most the same K and exclusive sum number strictly greater than N. The submitted target states this affirmative possibility.",
+      "correspondence": "Relabelling the finite vertex set by Fin n preserves both label counts. The existence of an injection with a bounded count expresses the upper bound on the minimum. Attainment of the exclusive minimum makes the universal bound on all admissible r equivalent to the strict inequality for that minimum.",
+      "definitions": "Section 1 defines the sum index on p. 1 and the exclusive sum number on pp. 2–3. Target.lean counts the distinct sums of injective integer vertex labels and defines a positive injection that exactly represents adjacency on the augmented graph.",
+      "hypotheses": "The graphs are finite and simple. The upper-bound witness uses unrestricted integer labels, while the exclusive labelling uses positive integer labels and requires each working vertex to be added.",
+      "reviewer": "site-review-ISmqDuCkn0vr96QLRHYizWx7p6sZN_nRC3CKM1yC0c8",
+      "scope": "Question 5.4 has the general finite simple graph scope of Section 1 and Proposition 1.3. Questions 5.1 and 5.2 and Conjecture 5.3 concern the difference index. Theorem 4.2 treats the additive gap from Conjecture 1.4.",
+      "source_statement": "Question 5.4, Section 5, p. 9 of arXiv:2104.06959v3 asks for graphs with arbitrarily large exclusive sum number and bounded sum index. Frozen README.md makes the shared bound and per-threshold graph explicit."
+    },
+    "dependencies": "Target.lean imports Mathlib for simple graphs, graph sum, finite sets and integer labellings. The paper defines both quantities and the fixed TrureTuring file supplies the existence and refutation evidence for the independent review.",
+    "domains": "The bound, thresholds, graph order and isolate count are natural numbers. The sum-index witness maps Fin n to the integers, and the exclusive witness maps Fin n ⊕ Fin r to strictly positive integers.",
+    "nonvacuity": "Injections exist for every finite graph. The fixed upstream file lines 350–366 establishes an actual exclusive labelling for every finite graph, so the universal threshold is tested at an attained natural minimum.",
+    "preparer": "site-publication-93200563ba74336afbe79805ffa06f527902b885",
+    "reviewer": "site-review-ISmqDuCkn0vr96QLRHYizWx7p6sZN_nRC3CKM1yC0c8",
+    "source_sha256": "a3d258f31e9e3c983ebe0211053da890183620ba6b1e35fc24f9536788559d2c",
+    "target_digest": "c0b1a8c7381c0bb8f818bb8262cbeb41a13acb67a42547c3289cc35f6c606f3b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John Haslegrave"
+    ],
+    "locator": "§5, Question 5.4, printed p. 9 (PDF p. 9): “Do there exist graphs with arbitrarily large exclusive sum number and bounded sum index?”",
+    "path": "README.md",
+    "prior_credit": "Haslegrave posed Question 5.4. The paper notes the known inequality sum(G) ≤ ε(G) and establishes an explicit family with an unbounded additive gap in Theorem 4.2 and its remark. The bounded-sum-index question is left open in §5.",
+    "revision": "93200563ba74336afbe79805ffa06f527902b885",
+    "sha256": "a3d258f31e9e3c983ebe0211053da890183620ba6b1e35fc24f9536788559d2c"
+  },
+  "source_digest": "a3d258f31e9e3c983ebe0211053da890183620ba6b1e35fc24f9536788559d2c",
+  "sources": {
+    "README.md": {
+      "sha256": "a3d258f31e9e3c983ebe0211053da890183620ba6b1e35fc24f9536788559d2c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\n/-- The distinct sums of endpoint labels on edges. -/\nnoncomputable def HaslegraveQ54.edgeSums {V : Type*} [Fintype V]\n    (G : SimpleGraph V) (f : V → ℤ) : Finset ℤ := by\n  classical\n  exact (univ.filter (fun p : V × V => G.Adj p.1 p.2)).image\n    (fun p => f p.1 + f p.2)\n\n/-- An exclusive sum labelling after adjoining r isolated vertices. -/\ndef HaslegraveQ54.ExclusiveLabelling {V : Type*} (G : SimpleGraph V)\n    (r : ℕ) (f : V ⊕ Fin r → ℤ) : Prop :=\n  Function.Injective f ∧ (∀ x, 0 < f x) ∧\n  (∀ x y, x ≠ y → ((G.sum (⊥ : SimpleGraph (Fin r))).Adj x y ↔\n    ∃ z, f x + f y = f z)) ∧\n  (∀ z, (∃ x y, (G.sum (⊥ : SimpleGraph (Fin r))).Adj x y ∧\n    f x + f y = f z) → ∃ i : Fin r, z = Sum.inr i)\n\n/-- Haslegrave, Question 5.4. A single bound K works for every threshold N. -/\ndef wishpool_target_prop : Prop :=\n  ∃ K : ℕ, ∀ N : ℕ, ∃ n : ℕ, ∃ G : SimpleGraph (Fin n),\n    (∃ f : Fin n → ℤ, Function.Injective f ∧ (HaslegraveQ54.edgeSums G f).card ≤ K) ∧\n    ∀ (r : ℕ) (g : Fin n ⊕ Fin r → ℤ),\n      HaslegraveQ54.ExclusiveLabelling G r g → N < r\n",
+    "state": "preparing",
+    "target_digest": "c0b1a8c7381c0bb8f818bb8262cbeb41a13acb67a42547c3289cc35f6c606f3b"
+  },
+  "target_id": "proposition"
+}

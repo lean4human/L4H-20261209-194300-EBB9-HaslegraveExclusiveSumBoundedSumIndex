@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is included among K, N and n. Natural thresholds express arbitrarily large values, and every finite graph order is admitted.",
+      "clause": "uniform-bound-and-graph-domain",
+      "conclusion": "The two bounds hold for the same graph at each threshold, with a weak upper bound on the sum index and a strict lower bound on the exclusive sum number.",
+      "definitions": "A graph with any finite vertex set can be transported to Fin n along a bijection. Transport preserves both labelling problems.",
+      "dependencies": "The target uses Mathlib finite types and simple graphs. Relabelling changes vertex names and preserves edge sums and extended labellings.",
+      "hypotheses": "Question 5.4 and the general definitions in Section 1 require a finite simple graph. Lean imposes irreflexivity and symmetry through SimpleGraph.",
+      "nonvacuity": "The upper-bound conjunct is witnessed by an actual injection and the strict lower-bound conjunct tests an attained exclusive labelling minimum.",
+      "quantifiers": "The single existential natural K precedes every natural threshold N. For each N the witnesses n and G may depend on N.",
+      "scope_and_credit": "Haslegrave posed this uniform question in arXiv:2104.06959v3, Section 5, p. 9. The additive gap treated in Theorem 4.2 permits a growing sum index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edgeless graph has the empty edge-sum set and index zero. Coincident edge sums are counted once, including when they occur on different edges.",
+      "clause": "sum-index-definition",
+      "conclusion": "Existence of an injective labelling with at most K edge sums is equivalent to the attained minimum being at most K.",
+      "definitions": "Filtering ordered vertex pairs by adjacency and taking a Finset image yields the distinct sums f(u)+f(v). The two orientations of each edge give the same sum.",
+      "dependencies": "Mathlib provides Finset.filter, Finset.image and cardinality. Frozen Target.lean line 23 binds the required injection and cardinality bound.",
+      "hypotheses": "Labels for the sum index are arbitrary integers and vertex labels are injective. The statement asks for at least one such labelling with a bounded edge-sum count.",
+      "nonvacuity": "Every Fin n admits the injection given by its integer-valued index. The set of possible counts is a nonempty subset of the natural numbers.",
+      "quantifiers": "For a fixed finite graph, the sum index minimizes over all injective maps from the original vertex set to the integers.",
+      "scope_and_credit": "This is the sum index defined in Haslegrave Section 1, p. 1, with the invariant there attributed to Harrington and Wong.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A witness with exactly K sums is allowed. If K is zero, the empty edge-sum set requires an edgeless graph.",
+      "clause": "sum-index-bound-witness",
+      "conclusion": "The bounded cardinality witnesses the upper bound on the minimum. In the converse direction a minimizing labelling is a witness.",
+      "definitions": "Taking the cardinality after the Finset image measures distinct sums on actual edges.",
+      "dependencies": "The frozen edgeSums definition and natural order express the bound. Attainment follows from well-ordering of the natural counts.",
+      "hypotheses": "The witness f is injective and integer-valued. Its labels may be zero or negative under the original definition.",
+      "nonvacuity": "Integer-valued indices give an injection on Fin n. The nonempty set of natural counts has a realized minimum.",
+      "quantifiers": "For each selected graph G, the existential labelling f is inside the scope of G and uses the single outer K.",
+      "scope_and_credit": "This uses the sum index defined in Section 1 on p. 1 in the quantified question Haslegrave asks in Section 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For r = 0 the new summand is empty. Original isolated vertices remain in the original summand for every r.",
+      "clause": "positive-injection-on-augmented-graph",
+      "conclusion": "Each candidate labelling uses positive, pairwise distinct labels on the complete augmented vertex set.",
+      "definitions": "The sum type V ⊕ Fin r models the original vertices together with r new ones. Integer-valued labels with a positivity condition represent positive integers.",
+      "dependencies": "Mathlib supplies the disjoint vertex type, its inclusion maps and the integer order. The adjacency and working-vertex conjuncts complete the definition.",
+      "hypotheses": "The same injection covers both summands, so original vertices and newly added vertices have disjoint label images.",
+      "nonvacuity": "The positive-injection conditions are jointly attainable on a finite augmented vertex set by enumerating its vertices and using successive positive labels.",
+      "quantifiers": "For each natural r, one function labels all vertices of the disjoint union, with positivity required at every vertex.",
+      "scope_and_credit": "The positive integer condition comes from the sum-labelling definition in Section 1, p. 2. The exclusive labelling definition uses the same positive codomain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Self-pairs are excluded and every mixed pair or pair of new vertices is a nonedge. For r = 0 the condition applies just to original vertices.",
+      "clause": "adjacency-equivalence",
+      "conclusion": "Each edge has a sum witness and each pair with a sum witness forms an edge. This checks both directions on original, mixed and newly added pairs.",
+      "definitions": "The graph sum with the bottom graph on Fin r adjoins no edges. Integer addition of two labels is compared for equality with a third label.",
+      "dependencies": "Mathlib SimpleGraph.sum supplies componentwise adjacency. Integer equality represents membership of a sum in the full image of the injection.",
+      "hypotheses": "The antecedent x ≠ y restricts the test to distinct vertices, as in Haslegrave’s positive sum-labelling definition.",
+      "nonvacuity": "A finite edgeless graph can use r = 0 and distinct labels in an interval [m, 2m) with m at least its vertex count and at least one.",
+      "quantifiers": "Every distinct pair in the augmented graph is tested. The witness vertex is existential and ranges over the complete augmented vertex set.",
+      "scope_and_credit": "The all-pairs equivalence comes from the sum-labelling definition in Section 1, p. 2, before the paper imposes exclusivity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When r = 0 an original edge would require an added witness and cannot occur. When the graph is edgeless, there is no working vertex and r = 0 suffices.",
+      "clause": "working-vertices-and-removal",
+      "conclusion": "Only added isolates can be working. If an added isolate is unused, deleting it retains every edge witness and all remaining nonedges, so each minimum uses all added isolates.",
+      "definitions": "A working vertex is a witness for the sum on an actual edge. Sum.inr i identifies an added vertex, including when some original vertices are already isolated.",
+      "dependencies": "The frozen predicate uses adjacency of the graph sum and the right inclusion of Fin r. The upstream interval separation establishes existence with all augmented pairs checked.",
+      "hypotheses": "The implication is applied to actual edges of the augmented graph. It constrains every witness, and label injectivity makes each edge witness unique.",
+      "nonvacuity": "Lines 350–366 of the fixed upstream file supply an actual exclusive labelling on every finite graph and hence a least r.",
+      "quantifiers": "For every vertex z, the existence of an adjacent pair whose sum equals its label entails that z is an added vertex.",
+      "scope_and_credit": "Haslegrave defines working vertices and the exclusive minimum on p. 2. Proposition 1.3 on pp. 2–3 gives the positive two-set formulation of the same minimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The boundary value r = N is excluded. The empty and edgeless graphs have exclusive sum number zero, so neither meets a strict natural threshold.",
+      "clause": "exclusive-number-strict-threshold",
+      "conclusion": "If the minimum exceeds N then each admissible r does. If all admissible r exceed N, applying this to a minimizing labelling gives the strict inequality for the minimum.",
+      "definitions": "The predicate ExclusiveLabelling includes injectivity, positivity, adjacency in both directions and restriction of edge witnesses to added vertices.",
+      "dependencies": "The frozen target expresses the threshold directly using natural order. Natural well-ordering and existence justify the correspondence with epsilon.",
+      "hypotheses": "The lower bound applies whenever the given labelling is exclusive. The existence of a labelling for some r on every finite graph makes the natural minimum attainable.",
+      "nonvacuity": "The fixed upstream exclusiveSumNumber uses Nat.find on exists_exclusive. Nat.find_spec gives a labelling at that r and makes the comparison a constraint on an actual minimum.",
+      "quantifiers": "The target quantifies universally over every natural r and every integer labelling of the corresponding augmented graph.",
+      "scope_and_credit": "This is the exclusive sum number in Section 1 and the arbitrarily-large requirement in Question 5.4. The frozen proposition records the affirmative possibility.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "997f5c00d4ab5dcc2d88c04b90ccf1b5ee81d7ee3c8e4411ebc69e72cb3253c9",
+  "repository": "lean4human/L4H-20261209-194300-EBB9-HaslegraveExclusiveSumBoundedSumIndex",
+  "reviewer_operation": "site-review-ISmqDuCkn0vr96QLRHYizWx7p6sZN_nRC3CKM1yC0c8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the complete Question 5.4 at arXiv:2104.06959v3, Section 5, p. 9, and its definitions in Section 1, pp. 1–3, with the frozen README and Target. The clauses cover the common bound, per-threshold finite graph, distinct edge-sum minimum, positive injection on the augmented vertex set, exact adjacency, working vertices, and strict comparison with the attained exclusive minimum. The adjacency predicate includes newly added vertices. Removing unused added isolates preserves the minimum. The fixed upstream augmented-graph definition and attainment argument avoid reliance on disjoint label sets alone for the converse in Proposition 1.3. Theorem 4.2 gives an unbounded additive gap with a growing sum index and leaves the uniform bounded-index question open in this paper version.",
+  "source_digest": "a3d258f31e9e3c983ebe0211053da890183620ba6b1e35fc24f9536788559d2c",
+  "target_id": "proposition"
+}
